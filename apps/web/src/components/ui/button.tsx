@@ -2,7 +2,9 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const VARIANT_CLASSES = {
-  primary: 'bg-accent text-accent-foreground hover:bg-accent-hover',
+  // Solid neutral CTA per Figma (primary buttons are black/white, not accent-colored)
+  primary: 'bg-foreground text-background hover:opacity-90',
+  accent: 'bg-accent text-accent-foreground hover:bg-accent-hover',
   secondary: 'bg-surface text-foreground border border-border hover:bg-surface-hover',
   ghost: 'bg-transparent text-foreground hover:bg-surface-hover',
   danger: 'bg-rose-600 text-white hover:bg-rose-700',
