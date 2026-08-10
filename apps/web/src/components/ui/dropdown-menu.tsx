@@ -2,14 +2,32 @@
 
 import { forwardRef } from 'react';
 import * as RadixDropdownMenu from '@radix-ui/react-dropdown-menu';
-import { Check } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const DropdownMenu = RadixDropdownMenu.Root;
 export const DropdownMenuTrigger = RadixDropdownMenu.Trigger;
 export const DropdownMenuGroup = RadixDropdownMenu.Group;
 export const DropdownMenuSub = RadixDropdownMenu.Sub;
-export const DropdownMenuSubTrigger = RadixDropdownMenu.SubTrigger;
+
+export const DropdownMenuSubTrigger = forwardRef<
+  HTMLDivElement,
+  RadixDropdownMenu.DropdownMenuSubTriggerProps
+>(({ className, children, ...props }, ref) => (
+  <RadixDropdownMenu.SubTrigger
+    ref={ref}
+    className={cn(
+      'flex cursor-pointer select-none items-center justify-between rounded-sm px-2 py-1.5 text-sm text-foreground outline-none',
+      'data-[highlighted]:bg-surface-hover data-[state=open]:bg-surface-hover',
+      className,
+    )}
+    {...props}
+  >
+    {children}
+    <ChevronRight className="h-3.5 w-3.5" />
+  </RadixDropdownMenu.SubTrigger>
+));
+DropdownMenuSubTrigger.displayName = 'DropdownMenuSubTrigger';
 
 export const DropdownMenuContent = forwardRef<
   HTMLDivElement,
