@@ -18,7 +18,7 @@ build/
 
 # env
 .env
-.env*.local
+.env.*
 !.env.example
 
 # misc
