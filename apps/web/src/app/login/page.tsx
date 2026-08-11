@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Mountain } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GoogleIcon } from '@/components/icons/google-icon';
+import { GuestLoginButton } from '@/components/auth/guest-login-button';
 
 export default function LoginPage() {
   return (
@@ -20,9 +21,7 @@ export default function LoginPage() {
         </p>
 
         <div className="mt-6 flex flex-col gap-2">
-          <Button type="button" variant="primary" className="w-full">
-            Continue as Guest
-          </Button>
+          <GuestLoginButton />
           <Button type="button" variant="secondary" disabled className="w-full">
             <GoogleIcon />
             Login with Google
