@@ -3,6 +3,7 @@
 import { useDroppable } from '@dnd-kit/core';
 import { cn } from '@/lib/utils';
 import { DraggableTaskCard } from './draggable-task-card';
+import { AddTaskInline } from './add-task-inline';
 import type { Task } from '@/types/task';
 import type { TaskStatus } from '@/types/shared';
 
@@ -34,6 +35,7 @@ export function BoardColumn({
           <DraggableTaskCard key={task.id} task={task} />
         ))}
         {tasks.length === 0 ? <p className="px-1 text-xs text-muted-foreground">No tasks</p> : null}
+        <AddTaskInline status={status} />
       </div>
     </div>
   );
