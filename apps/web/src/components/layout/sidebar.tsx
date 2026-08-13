@@ -16,31 +16,14 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
 } from '@/components/ui/dropdown-menu';
-import { useTheme, ACCENT_COLORS, type AccentColor } from '@/components/theme/theme-provider';
+import { useTheme, ACCENT_COLORS } from '@/components/theme/theme-provider';
+import { ACCENT_SWATCH_COLOR, ACCENT_LABEL } from '@/lib/accent';
 import { useSidebar } from './sidebar-context';
 
 const NAV_ITEMS = [
   { href: '/tasks', label: 'Tasks', icon: ListTodo },
   { href: '/projects', label: 'Projects', icon: FolderKanban },
 ] as const;
-
-const ACCENT_SWATCH_COLOR: Record<AccentColor, string> = {
-  amber: '#d97706',
-  blue: '#4f46e5',
-  pink: '#db2777',
-  rose: '#e11d48',
-  emerald: '#059669',
-  black: '#171717',
-};
-
-const ACCENT_LABEL: Record<AccentColor, string> = {
-  amber: 'Amber',
-  blue: 'Blue',
-  pink: 'Pink',
-  rose: 'Rose',
-  emerald: 'Emerald',
-  black: 'Black',
-};
 
 // Placeholder guest identity until Phase 2 wires real auth/session data.
 const CURRENT_USER = { name: 'Dexter', email: 'dexter@gmail.com' };

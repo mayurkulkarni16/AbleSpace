@@ -10,6 +10,8 @@ import { FieldsDropdown } from '@/components/tasks/fields-dropdown';
 import { PriorityFilterDropdown } from '@/components/tasks/priority-filter-dropdown';
 import { SearchInput } from '@/components/tasks/search-input';
 import { DEFAULT_FIELD_VISIBILITY } from '@/lib/field-visibility';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { useTasks } from '@/hooks/use-tasks';
 import type { Priority } from '@/types/shared';
 
@@ -18,7 +20,7 @@ export default function TasksPage() {
   const [fields, setFields] = useState(DEFAULT_FIELD_VISIBILITY);
   const [priority, setPriority] = useState<Priority | undefined>(undefined);
   const [search, setSearch] = useState('');
-  const { data: tasks, isLoading, isError } = useTasks({ priority });
+  const { data: tasks, isLoading, isError, refetch } = useTasks({ priority });
 
   const filteredTasks = useMemo(() => {
     if (!search.trim()) return tasks ?? [];
@@ -40,12 +42,20 @@ export default function TasksPage() {
         }
       />
       <main
-        className={view === 'board' ? 'flex-1 overflow-hidden p-6' : 'flex-1 overflow-y-auto p-6'}
+        className={
+          view === 'board'
+            ? 'flex-1 overflow-hidden p-4 sm:p-6'
+            : 'flex-1 overflow-y-auto p-4 sm:p-6'
+        }
       >
         {isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading tasks…</p>
+          <div className="flex gap-4">
+            <Skeleton className="h-64 w-72 shrink-0" />
+            <Skeleton className="h-64 w-72 shrink-0" />
+            <Skeleton className="h-64 w-72 shrink-0" />
+          </div>
         ) : isError ? (
-          <p className="text-sm text-rose-600">Couldn&apos;t load tasks. Please try again.</p>
+          <ErrorState message="Couldn't load tasks." onRetry={() => refetch()} />
         ) : view === 'board' ? (
           <TaskBoard tasks={filteredTasks} />
         ) : (

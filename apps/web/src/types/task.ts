@@ -39,6 +39,47 @@ export interface CreateTaskInput {
 
 export type UpdateTaskInput = Partial<CreateTaskInput>;
 
+export interface Subtask {
+  id: string;
+  taskId: string;
+  title: string;
+  status: TaskStatus;
+  priority: Priority;
+  dueDate: string | null;
+  assigneeId: string | null;
+  assignee: UserSummary | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateSubtaskInput {
+  title: string;
+  status?: TaskStatus;
+  priority?: Priority;
+  dueDate?: string;
+  assigneeId?: string;
+}
+
+export type UpdateSubtaskInput = Partial<CreateSubtaskInput>;
+
+export interface Comment {
+  id: string;
+  taskId: string;
+  authorId: string | null;
+  author: UserSummary | null;
+  body: string;
+  createdAt: string;
+}
+
+export interface Activity {
+  id: string;
+  taskId: string;
+  actorId: string | null;
+  actor: UserSummary | null;
+  message: string;
+  createdAt: string;
+}
+
 export interface TasksQuery {
   projectId?: string;
   status?: TaskStatus;

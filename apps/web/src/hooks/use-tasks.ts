@@ -24,6 +24,14 @@ export function useTasks(query?: TasksQuery) {
   });
 }
 
+export function useTask(id: string) {
+  return useQuery({
+    queryKey: [...TASKS_KEY, id] as const,
+    queryFn: () => apiFetch<Task>(`/tasks/${id}`),
+    enabled: Boolean(id),
+  });
+}
+
 export function useCreateTask() {
   const queryClient = useQueryClient();
   return useMutation({

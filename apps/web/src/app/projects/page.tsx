@@ -15,6 +15,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { AddProjectRow } from '@/components/projects/add-project-row';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/ui/error-state';
 import { useProjects } from '@/hooks/use-projects';
 
 function formatDueDate(dueDate: string | null) {
@@ -27,16 +29,20 @@ function formatDueDate(dueDate: string | null) {
 }
 
 export default function ProjectsPage() {
-  const { data: projects, isLoading, isError } = useProjects();
+  const { data: projects, isLoading, isError, refetch } = useProjects();
 
   return (
     <AppShell>
       <Topbar title="Projects" />
-      <main className="flex-1 overflow-y-auto p-6">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-6">
         {isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading projects…</p>
+          <div className="space-y-2">
+            <Skeleton className="h-9 w-full" />
+            <Skeleton className="h-9 w-full" />
+            <Skeleton className="h-9 w-full" />
+          </div>
         ) : isError ? (
-          <p className="text-sm text-rose-600">Couldn&apos;t load projects. Please try again.</p>
+          <ErrorState message="Couldn't load projects." onRetry={() => refetch()} />
         ) : (
           <Table>
             <TableHeader>
