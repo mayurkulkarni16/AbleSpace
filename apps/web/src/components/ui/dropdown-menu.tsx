@@ -17,7 +17,7 @@ export const DropdownMenuSubTrigger = forwardRef<
   <RadixDropdownMenu.SubTrigger
     ref={ref}
     className={cn(
-      'flex cursor-pointer select-none items-center justify-between rounded-sm px-2 py-1.5 text-sm text-foreground outline-none',
+      'flex cursor-pointer select-none items-center justify-between rounded-sm px-2 py-1.5 text-sm text-foreground outline-none transition-colors',
       'data-[highlighted]:bg-surface-hover data-[state=open]:bg-surface-hover',
       className,
     )}
@@ -74,7 +74,7 @@ export const DropdownMenuItem = forwardRef<HTMLDivElement, RadixDropdownMenu.Dro
     <RadixDropdownMenu.Item
       ref={ref}
       className={cn(
-        'flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm text-foreground outline-none',
+        'flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm text-foreground outline-none transition-colors',
         'data-[highlighted]:bg-surface-hover',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className,
@@ -93,7 +93,7 @@ export const DropdownMenuCheckboxItem = forwardRef<
     ref={ref}
     checked={checked}
     className={cn(
-      'flex cursor-pointer select-none items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sm text-foreground outline-none',
+      'flex cursor-pointer select-none items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sm text-foreground outline-none transition-colors',
       'data-[highlighted]:bg-surface-hover',
       className,
     )}

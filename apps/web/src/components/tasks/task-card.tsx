@@ -14,7 +14,7 @@ export function TaskCard({ task }: { task: Task }) {
   return (
     <Link
       href={`/tasks/${task.id}`}
-      className="block rounded-lg border border-border bg-surface p-3 shadow-sm transition-colors hover:bg-surface-hover"
+      className="block rounded-lg border border-border bg-surface p-3 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-surface-hover hover:shadow-md"
     >
       <p className="text-sm font-medium text-foreground">{task.title}</p>
 

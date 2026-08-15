@@ -36,13 +36,17 @@ export function Sidebar() {
   return (
     <>
       {isMobileOpen ? (
-        <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={close} aria-hidden />
+        <div
+          className="animate-in fade-in-0 fixed inset-0 z-40 bg-black/40 md:hidden"
+          onClick={close}
+          aria-hidden
+        />
       ) : null}
 
       <aside
         className={cn(
           'fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-surface',
-          'transition-transform md:static md:translate-x-0',
+          'transition-transform duration-200 ease-in-out md:static md:translate-x-0',
           isMobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
