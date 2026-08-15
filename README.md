@@ -2,7 +2,8 @@
 
 > Full Stack Developer (Fresher) — Technical Assessment submission.
 
-**Live URL:** TBD
+**Live URL:** https://able-space-one.vercel.app
+**API:** https://ablespace-api-35pw.onrender.com (Swagger docs at `/docs`)
 **Figma reference:** https://www.figma.com/design/obONCFmoTFN27V5H9PHS2X/Assessment-Task
 
 ## Monorepo structure
